@@ -39,10 +39,10 @@ export default function FAQ() {
     const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
     return (
-        <section id="faq" className="py-24 bg-white relative overflow-hidden">
+        <section id="faq" className="py-24 bg-background relative overflow-hidden">
             {/* Texture & Depth */}
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-slate-100 rounded-full blur-[100px] pointer-events-none translate-x-1/2 -translate-y-1/2"></div>
-            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-electric/5 rounded-full blur-[80px] pointer-events-none -translate-x-1/2 translate-y-1/2"></div>
+            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none translate-x-1/2 -translate-y-1/2"></div>
+            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-secondary/10 rounded-full blur-[80px] pointer-events-none -translate-x-1/2 translate-y-1/2"></div>
 
             <div className="container px-6 mx-auto max-w-4xl relative z-10">
                 <motion.div
@@ -51,9 +51,9 @@ export default function FAQ() {
                     viewport={{ once: true }}
                     className="text-center mb-16"
                 >
-                    <span className="text-electric font-mono text-sm tracking-widest uppercase mb-4 block">Common Queries</span>
-                    <h2 className="text-3xl md:text-5xl font-display font-bold text-midnight mb-6">
-                        Your Questions, <span className="text-electric">Answered.</span>
+                    <span className="text-primary font-mono text-sm tracking-widest uppercase mb-4 block">Common Queries</span>
+                    <h2 className="text-3xl md:text-5xl font-display font-bold text-heading mb-6">
+                        Your Questions, <span className="text-primary">Answered.</span>
                     </h2>
                 </motion.div>
 
@@ -66,18 +66,18 @@ export default function FAQ() {
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1 }}
                             className={`border rounded-2xl overflow-hidden transition-all duration-300 ${activeIndex === index
-                                ? "bg-slate-50 border-electric/50 shadow-md"
-                                : "bg-transparent border-slate-200 hover:border-slate-300"
+                                ? "bg-white border-primary shadow-md"
+                                : "bg-transparent border-secondary/20 hover:border-primary/30"
                                 }`}
                         >
                             <button
                                 onClick={() => setActiveIndex(activeIndex === index ? null : index)}
                                 className="w-full flex items-center justify-between p-6 text-left"
                             >
-                                <span className={`text-lg font-medium transition-colors ${activeIndex === index ? "text-midnight" : "text-slate-700"}`}>
+                                <span className={`text-lg font-medium transition-colors ${activeIndex === index ? "text-text" : "text-text/70"}`}>
                                     {faq.question}
                                 </span>
-                                <span className={`p-2 rounded-full transition-colors ${activeIndex === index ? "bg-electric/10 text-electric" : "bg-slate-100 text-slate-400"}`}>
+                                <span className={`p-2 rounded-full transition-colors ${activeIndex === index ? "bg-primary/10 text-primary" : "bg-secondary/10 text-secondary"}`}>
                                     {activeIndex === index ? <Minus size={16} /> : <Plus size={16} />}
                                 </span>
                             </button>
@@ -90,7 +90,7 @@ export default function FAQ() {
                                         exit={{ height: 0, opacity: 0 }}
                                         transition={{ duration: 0.3, ease: "easeInOut" }}
                                     >
-                                        <div className="p-6 pt-0 text-slate-600 leading-relaxed border-t border-slate-200">
+                                        <div className="p-6 pt-0 text-text/70 leading-relaxed border-t border-secondary/10">
                                             {faq.answer}
                                         </div>
                                     </motion.div>
@@ -101,11 +101,11 @@ export default function FAQ() {
                 </div>
 
                 {/* Integration Logos / Clients */}
-                <div className="mt-24 pt-12 border-t border-slate-100">
-                    <p className="text-center text-slate-400 text-sm font-mono uppercase tracking-widest mb-8">Trusted by Industry Leaders</p>
+                <div className="mt-24 pt-12 border-t border-secondary/10">
+                    <p className="text-center text-text/40 text-sm font-mono uppercase tracking-widest mb-8">Trusted by Industry Leaders</p>
                     <div className="flex flex-wrap items-center justify-center gap-12 md:gap-16 opacity-80 hover:opacity-100 transition-all duration-500">
                         {logos.map((logo) => (
-                            <img key={logo.name} src={logo.src} alt={logo.name} className="h-8 md:h-12 w-auto object-contain transition-all" />
+                            <img key={logo.name} src={logo.src} alt={logo.name} className="h-8 md:h-12 w-auto object-contain transition-all grayscale opacity-50 hover:grayscale-0 hover:opacity-100" />
                         ))}
                     </div>
                 </div>

@@ -4,16 +4,15 @@ import sgMail from "@sendgrid/mail";
 sgMail.setApiKey(process.env.SENDGRID_API_KEY as string);
 
 export async function POST(req: Request) {
-  try {
-    const body = await req.json();
-    const { name, email, phone, company, service, city, message } = body;
+    try {
+        const body = await req.json();
+        const { name, company, service, city, message } = body;
 
-    const msg = {
-      to: process.env.CONTACT_EMAIL as string,
-      from: process.env.CONTACT_EMAIL as string, // Your verified SendGrid email
-      replyTo: email,
-      subject: `🏗️ NEW ENQUIRY: ${service} - ${company}`,
-      html: `
+        const msg = {
+            to: process.env.CONTACT_EMAIL as string,
+            from: process.env.CONTACT_EMAIL as string, // Your verified SendGrid email
+            subject: `🏗️ NEW ENQUIRY: ${service} - ${company}`,
+            html: `
         <div style="background-color: #f1f5f9; padding: 40px 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
           <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1); border: 1px solid #e2e8f0;">
             
@@ -54,6 +53,7 @@ export async function POST(req: Request) {
                                 <div style="font-size: 15px; color: #334155;">📍 ${city}</div>
                             </td>
                         </tr>
+
                     </table>
                 </div>
 
@@ -63,15 +63,7 @@ export async function POST(req: Request) {
                     <p style="color: #334155; line-height: 1.8; font-size: 15px; background: #ffffff;">${message}</p>
                 </div>
 
-                <!-- Call to Action -->
-                <div style="margin-top: 40px; text-align: center;">
-                    <a href="https://wa.me/${phone.replace(/\D/g, '')}" style="display: inline-block; background: #22c55e; color: #ffffff; padding: 18px 35px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 16px; box-shadow: 0 10px 20px rgba(34, 197, 94, 0.2);">
-                        Reply via WhatsApp
-                    </a>
-                    <div style="margin-top: 15px;">
-                        <a href="mailto:${email}" style="color: #4c6fff; font-size: 14px; text-decoration: none; font-weight: 500;">Or send an Email &rarr;</a>
-                    </div>
-                </div>
+
             </div>
 
             <!-- Footer -->
@@ -86,15 +78,15 @@ export async function POST(req: Request) {
           </div>
         </div>
       `,
-    };
+        };
 
-    await sgMail.send(msg);
-    return NextResponse.json({ success: true });
-  } catch (error: any) {
-    console.error("SendGrid UI Error:", error);
-    return NextResponse.json(
-      { error: "Submission failed" },
-      { status: 500 }
-    );
-  }
+        await sgMail.send(msg);
+        return NextResponse.json({ success: true });
+    } catch (error: any) {
+        console.error("SendGrid UI Error:", error);
+        return NextResponse.json(
+            { error: "Submission failed" },
+            { status: 500 }
+        );
+    }
 }

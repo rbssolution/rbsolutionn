@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Users, Building2, FileText, Settings, ShieldCheck, Clock, CheckCircle2 } from "lucide-react";
+import { Users, Building2, FileText, Settings, ShieldCheck, Clock, CheckCircle2, Gamepad2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import Contact from "@/components/sections/Contact";
 
@@ -13,7 +13,7 @@ const serviceDetails = [
         icon: Users,
         desc: "We provide high-quality skilled, semi-skilled, and unskilled workforce tailored to your specific industrial needs.",
         features: ["Skilled Technical Staff", "General Labor & Helpers", "Warehouse Personnel", "Production Line Operators"],
-        gradient: "from-blue-500/20 to-transparent",
+        gradient: "from-primary/20 to-transparent",
         image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
     },
     {
@@ -21,7 +21,7 @@ const serviceDetails = [
         icon: Building2,
         desc: "Comprehensive solutions for maintaining your physical assets and ensuring a seamless working environment.",
         features: ["Professional Housekeeping", "Technical Maintenance (MEP)", "Security & Surveillance", "Landscaping & Horticulture"],
-        gradient: "from-green-500/20 to-transparent",
+        gradient: "from-secondary/20 to-transparent",
         image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800",
     },
     {
@@ -29,7 +29,7 @@ const serviceDetails = [
         icon: FileText,
         desc: "Flexible staffing models that allow you to scale your workforce up or down based on project demands without legal overheads.",
         features: ["Short-term Assignments", "Long-term Projects", "Payroll Outsourcing", "Regulatory Compliance Management"],
-        gradient: "from-orange-500/20 to-transparent",
+        gradient: "from-cta/20 to-transparent",
         image: "/Services/Contract Staffing.png",
     },
     {
@@ -37,21 +37,29 @@ const serviceDetails = [
         icon: Settings,
         desc: "Niche industrial services to keep your operations running at peak efficiency around the clock.",
         features: ["Shut-down Maintenance", "Material Handling", "Loading & Unloading", "Factory Housekeeping"],
-        gradient: "from-purple-500/20 to-transparent",
+        gradient: "from-primary/10 to-transparent",
         image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=800",
+    },
+    {
+        title: "Play Services",
+        icon: Gamepad2,
+        desc: "End-to-end solutions for the digital entertainment sector, from high-performance gaming portals to professional tournament hosting.",
+        features: ["Cloud Gaming Portals", "eSports Tournament Management", "Gaming Cafe Infrastructure", "Community Platforms"],
+        gradient: "from-secondary/30 to-transparent",
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800",
     },
 ];
 
 export default function ServicesPage() {
     const router = useRouter();
     return (
-        <main className="pt-20 md:pt-32 min-h-screen bg-slate-50">
-            <div className="container px-6 mx-auto py-10 md:py-20">
-                <div className="max-w-4xl mb-10 md:mb-20 text-center md:text-left">
+        <main className="pt-20 md:pt-32 min-h-screen bg-background overflow-x-hidden">
+            <div className="container px-4 sm:px-6 mx-auto py-10 md:py-20">
+                <div className="max-w-4xl mb-10 md:mb-20 text-center md:text-left mx-auto md:mx-0">
                     <motion.span
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-electric font-mono text-sm tracking-widest uppercase mb-4 block"
+                        className="text-primary font-mono text-sm tracking-widest uppercase mb-4 block"
                     >
                         Capabilities
                     </motion.span>
@@ -59,15 +67,15 @@ export default function ServicesPage() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-4xl md:text-7xl font-display font-medium text-midnight tracking-tight leading-tight mb-8"
+                        className="text-3xl sm:text-4xl md:text-7xl font-display font-medium text-heading tracking-tight leading-tight mb-6 md:mb-8"
                     >
-                        Workforce Solutions <br /> For The <span className="text-electric">Modern Enterprise.</span>
+                        Workforce Solutions <br /> For The <span className="text-primary">Modern Enterprise.</span>
                     </motion.h1>
                     <motion.p
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
-                        className="text-xl text-slate-600 max-w-2xl leading-relaxed mx-auto md:mx-0"
+                        className="text-base sm:text-xl text-text/70 max-w-2xl leading-relaxed mx-auto md:mx-0"
                     >
                         We provide a comprehensive ecosystem of manpower, maintenance, and operational support designed to drive industrial efficiency.
                     </motion.p>
@@ -83,21 +91,21 @@ export default function ServicesPage() {
                             transition={{ delay: idx * 0.1 }}
                             className="group"
                         >
-                            <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                            <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center overflow-hidden">
                                 <div className={`order-2 ${idx % 2 !== 0 ? 'lg:order-2' : 'lg:order-1'}`}>
-                                    <div className="w-16 h-16 bg-white rounded-2xl border border-slate-200 flex items-center justify-center text-midnight mb-8 shadow-sm group-hover:bg-electric group-hover:text-white group-hover:border-electric transition-all duration-500">
+                                    <div className="w-16 h-16 bg-white rounded-2xl border border-secondary/10 flex items-center justify-center text-text mb-8 shadow-sm group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-500">
                                         <service.icon size={32} />
                                     </div>
-                                    <h2 className="text-3xl md:text-4xl font-display font-bold text-midnight mb-6">{service.title}</h2>
-                                    <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-heading mb-4 md:mb-6">{service.title}</h2>
+                                    <p className="text-base sm:text-lg text-text/70 mb-6 md:mb-8 leading-relaxed">
                                         {service.desc}
                                     </p>
 
                                     <div className="grid sm:grid-cols-2 gap-4 mb-10">
                                         {service.features.map((feat, i) => (
-                                            <div key={i} className="flex items-center gap-3 text-slate-700 font-medium">
-                                                <div className="w-5 h-5 rounded-full bg-green-500/10 flex items-center justify-center">
-                                                    <CheckCircle2 size={14} className="text-green-600" />
+                                            <div key={i} className="flex items-center gap-3 text-text/80 font-medium">
+                                                <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center">
+                                                    <CheckCircle2 size={14} className="text-primary" />
                                                 </div>
                                                 <span className="text-sm">{feat}</span>
                                             </div>
@@ -107,14 +115,14 @@ export default function ServicesPage() {
                                     <Button
                                         variant="default"
                                         onClick={() => router.push('/contact')}
-                                        className="rounded-full px-8 shadow-lg hover:shadow-electric/20"
+                                        className="rounded-full px-8 shadow-lg bg-cta hover:bg-white hover:text-cta transition-all"
                                     >
                                         Inquire Now
                                     </Button>
                                 </div>
 
                                 <div className={`order-1 ${idx % 2 !== 0 ? 'lg:order-1' : 'lg:order-2'}`}>
-                                    <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl group/img">
+                                    <div className="relative aspect-[4/3] sm:aspect-[4/3] rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden shadow-2xl group/img">
                                         <img
                                             src={service.image}
                                             alt={service.title}
@@ -132,9 +140,9 @@ export default function ServicesPage() {
                 </div>
             </div>
 
-            <section className="bg-white py-12">
+            <section className="bg-background py-12">
                 <div className="container px-6 mx-auto">
-                    <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+                    <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-secondary/20 to-transparent"></div>
                 </div>
             </section>
 

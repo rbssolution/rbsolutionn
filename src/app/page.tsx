@@ -6,7 +6,7 @@ import Testimonials from "@/components/sections/Testimonials";
 
 export default function Home() {
   return (
-    <main className="flex flex-col min-h-screen bg-slate-50 w-full overflow-hidden">
+    <main className="flex flex-col min-h-screen bg-background w-full overflow-hidden">
       <Hero />
       <About />
       <Services />

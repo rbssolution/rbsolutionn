@@ -1,67 +1,74 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Trophy, Users2, Timer, Globe2 } from "lucide-react";
 
 export default function About() {
     const router = useRouter();
     return (
-        <section id="why-us" className="py-12 md:py-24 bg-white relative overflow-hidden">
+        <section id="why-us" className="py-24 md:py-40 bg-background relative overflow-hidden">
             <div className="container px-6 mx-auto relative z-10">
-                <div className="max-w-4xl mx-auto text-center">
-                    <motion.span
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="text-electric font-mono text-sm tracking-widest uppercase mb-4 block"
-                    >
-                        Our Legacy
-                    </motion.span>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="text-4xl md:text-5xl font-display font-bold text-midnight mb-8 leading-tight"
-                    >
-                        Where Indian Talent Meets <br />
-                        <span className="text-electric">Industrial Precision.</span>
-                    </motion.h2>
-                    <motion.p
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                        className="text-xl text-slate-600 mb-12 leading-relaxed"
-                    >
-                        We Work India Enterprises is a professionally managed services firm specializing in manpower outsourcing, facility operations, and industrial workforce deployment. Our mission is to simplify workforce management while ensuring productivity, safety, and 100% regulatory compliance.
-                    </motion.p>
+                <div className="max-w-5xl mx-auto">
+                    <div className="text-center mb-24">
+                        <motion.span
+                            initial={{ opacity: 0, y: 10 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="text-primary font-mono text-xs tracking-[0.4em] uppercase mb-6 block"
+                        >
+                            The Foundation
+                        </motion.span>
+                        <motion.h2
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.1 }}
+                            className="text-5xl md:text-8xl font-display font-bold text-heading mb-10 leading-none tracking-tighter"
+                        >
+                            Industrial Heritage. <br />
+                            <span className="text-secondary/50">Modern Expertise.</span>
+                        </motion.h2>
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.2 }}
+                            className="text-xl md:text-2xl text-text/70 max-w-3xl mx-auto leading-relaxed font-light"
+                        >
+                            We Work India Enterprises is a professionally managed services firm specializing in
+                            high-scale manpower outsourcing and industrial operations. We bridge the gap
+                            between infrastructure demands and human potential.
+                        </motion.p>
+                    </div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.3 }}
-                        className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12 border-y border-slate-100 py-12"
+                        className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-24"
                     >
                         {[
-                            { label: "Personnel", value: "5000+" },
-                            { label: "Enterprise Clients", value: "100+" },
-                            { label: "Compliance", value: "100%" },
-                            { label: "Retention", value: "99%" },
+                            { label: "Active Workers", value: "5000+", icon: Users2 },
+                            { label: "Elite Partners", value: "120+", icon: Trophy },
+                            { label: "Compliance", value: "100%", icon: Timer },
+                            { label: "Scale", value: "PAN INDIA", icon: Globe2 },
                         ].map((stat, i) => (
-                            <div key={i} className="text-center">
-                                <div className="text-3xl font-bold text-midnight mb-1">{stat.value}</div>
-                                <div className="text-[10px] text-slate-400 uppercase tracking-widest">{stat.label}</div>
+                            <div key={i} className="flex flex-col items-center group">
+                                <div className="w-12 h-12 rounded-2xl bg-white/50 flex items-center justify-center text-secondary group-hover:bg-primary group-hover:text-white transition-all duration-500 mb-6 border border-secondary/10">
+                                    <stat.icon size={24} strokeWidth={1.5} />
+                                </div>
+                                <div className="text-4xl font-display font-bold text-heading mb-2">{stat.value}</div>
+                                <div className="text-[10px] text-text/50 uppercase tracking-[0.2em] font-mono">{stat.label}</div>
                             </div>
                         ))}
                     </motion.div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 10 }}
+                        className="flex justify-center"
+                        initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.4 }}
@@ -69,14 +76,18 @@ export default function About() {
                         <Button
                             variant="outline"
                             size="lg"
-                            className="rounded-full px-8 text-midnight border-slate-300 hover:border-electric hover:text-electric group"
+                            className="h-16 px-12 rounded-2xl text-text border-secondary/20 hover:border-primary hover:text-primary group text-lg transition-all"
                             onClick={() => router.push('/about')}
                         >
-                            Learn More About Our Story <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                            Our Full Operational Story <ArrowRight size={20} className="ml-3 group-hover:translate-x-1 transition-transform" />
                         </Button>
                     </motion.div>
                 </div>
             </div>
+
+            {/* Split Decorative Element */}
+            <div className="absolute top-1/2 left-0 w-32 h-[1px] bg-secondary/10 hidden lg:block"></div>
+            <div className="absolute top-1/2 right-0 w-32 h-[1px] bg-secondary/10 hidden lg:block"></div>
         </section>
     );
 }

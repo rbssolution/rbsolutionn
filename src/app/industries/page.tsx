@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Factory, Truck, HardHat, Building2, Briefcase, ChevronRight, Globe, Layers, Zap } from "lucide-react";
+import { Factory, Truck, HardHat, Building2, Briefcase, ChevronRight, Globe, Zap } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import Contact from "@/components/sections/Contact";
 
@@ -48,34 +47,34 @@ const industries = [
 export default function IndustriesPage() {
     const router = useRouter();
     return (
-        <main className="pt-20 md:pt-32 min-h-screen bg-white">
+        <main className="pt-20 md:pt-32 min-h-screen bg-background">
             {/* Hero Section */}
-            <section className="py-10 md:py-20 relative overflow-hidden bg-slate-900 text-white">
+            <section className="py-12 md:py-20 relative overflow-hidden bg-text text-white">
                 <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1531834357945-f4aa458532c5?auto=format&fit=crop&q=80&w=2071')] bg-cover bg-center"></div>
-                <div className="absolute inset-0 bg-gradient-to-r from-midnight via-midnight/80 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-text via-text/80 to-transparent"></div>
 
-                <div className="container px-6 mx-auto relative z-10">
+                <div className="container px-4 sm:px-6 mx-auto relative z-10">
                     <div className="max-w-3xl">
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="flex items-center gap-2 text-electric font-mono text-sm tracking-widest uppercase mb-6"
+                            className="flex items-center gap-2 text-primary font-mono text-xs sm:text-sm tracking-widest uppercase mb-4 sm:mb-6"
                         >
-                            <Globe size={16} /> Global Expertise • Local Impact
+                            <Globe size={14} /> Global Expertise • Local Impact
                         </motion.div>
                         <motion.h1
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 }}
-                            className="text-5xl md:text-7xl font-display font-medium tracking-tight mb-8"
+                            className="text-4xl sm:text-5xl md:text-7xl font-display font-medium tracking-tight mb-5 md:mb-8"
                         >
-                            Driving Success Across <span className="text-electric">Every Sector.</span>
+                            Driving Success Across <span className="text-primary">Every Sector.</span>
                         </motion.h1>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="text-xl text-slate-300 leading-relaxed mb-10"
+                            className="text-base sm:text-xl text-white/70 leading-relaxed mb-8 md:mb-10"
                         >
                             From heavy industry to high-tech corporate environments, we deliver specialized workforce solutions that meet the unique challenges of your industry.
                         </motion.p>
@@ -85,50 +84,49 @@ export default function IndustriesPage() {
 
             {/* Industries Grid */}
             <section className="py-12 md:py-24">
-                <div className="container px-6 mx-auto">
-                    <div className="grid gap-12 md:gap-24">
+                <div className="container px-4 sm:px-6 mx-auto">
+                    <div className="grid gap-16 md:gap-24">
                         {industries.map((industry, i) => (
                             <motion.div
                                 key={i}
                                 initial={{ opacity: 0, y: 30 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                className={`flex flex-col ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-12 items-center`}
+                                className={`flex flex-col ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-8 md:gap-12 items-center`}
                             >
-                                <div className="flex-1">
-                                    <div className="flex items-center gap-4 mb-6">
-                                        <div className="w-12 h-12 bg-electric/10 rounded-xl flex items-center justify-center text-electric">
-                                            <industry.icon size={24} />
+                                <div className="flex-1 w-full">
+                                    <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+                                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
+                                            <industry.icon size={22} />
                                         </div>
-                                        <h2 className="text-3xl font-display font-bold text-midnight">{industry.name}</h2>
+                                        <h2 className="text-2xl sm:text-3xl font-display font-bold text-heading">{industry.name}</h2>
                                     </div>
-                                    <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                                    <p className="text-base sm:text-lg text-text/70 mb-6 md:mb-8 leading-relaxed">
                                         {industry.desc}
                                     </p>
 
-                                    <div className="grid grid-cols-2 gap-4 mb-10">
+                                    <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-8 md:mb-10">
                                         {industry.points.map((p, idx) => (
-                                            <div key={idx} className="flex items-center gap-2 text-sm text-slate-500 font-medium">
-                                                <Zap size={14} className="text-electric" /> {p}
+                                            <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-text/60 font-medium">
+                                                <Zap size={12} className="text-primary shrink-0" /> {p}
                                             </div>
                                         ))}
                                     </div>
 
-                                    <Button variant="outline" className="group" onClick={() => router.push('/case-studies')}>
+                                    <Button variant="outline" className="group text-sm sm:text-base" onClick={() => router.push('/case-studies')}>
                                         Explore Project Cases <ChevronRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
                                     </Button>
                                 </div>
 
-                                <div className="flex-1 w-full h-[400px] rounded-3xl overflow-hidden shadow-2xl relative">
+                                <div className="flex-1 w-full h-[260px] sm:h-[340px] md:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl relative">
                                     <img src={industry.image} alt={industry.name} className="w-full h-full object-cover transition-all duration-700" />
-                                    <div className="absolute inset-0 bg-electric/5 mix-blend-multiply"></div>
+                                    <div className="absolute inset-0 bg-primary/5 mix-blend-multiply"></div>
                                 </div>
                             </motion.div>
                         ))}
                     </div>
                 </div>
             </section>
-
 
             <Contact />
         </main>

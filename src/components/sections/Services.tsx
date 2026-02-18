@@ -1,43 +1,45 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Users, Building2, FileText, Settings, ArrowUpRight } from "lucide-react";
+import { Users, Building2, FileText, Settings, ArrowUpRight, CheckCircle2, Gamepad2 } from "lucide-react";
 import { useHaptics } from "@/hooks/useHaptics";
 
 const services = [
     {
         title: "Manpower Supply",
-        desc: "Skilled & unskilled labor for factories, warehouses, and sites.",
+        desc: "Precision recruitment for industrial, technical, and general labor requirements.",
         icon: Users,
-        colSpan: "lg:col-span-2",
-        gradient: "from-blue-500/10 to-transparent",
-        stats: "5000+ Deployed"
+        features: ["Skilled & Semi-skilled", "Technical Staffing", "General Labor"],
+        color: "blue"
     },
     {
         title: "Facility Management",
-        desc: "Comprehensive housekeeping & technical maintenance.",
+        desc: "Advanced asset protection and technical maintenance for modern infrastructure.",
         icon: Building2,
-        colSpan: "lg:col-span-1",
-        gradient: "from-green-500/10 to-transparent",
-        stats: "100% Uptime"
+        features: ["24/7 Monitoring", "Technical Support", "Janitorial Excellence"],
+        color: "green"
     },
     {
         title: "Contract Staffing",
-        desc: "Flexible workforce on our payroll for short/long term needs.",
+        desc: "End-to-end payroll management and flexible workforce scalability.",
         icon: FileText,
-        colSpan: "lg:col-span-1",
-        gradient: "from-orange-500/10 to-transparent",
-        stats: "Zero Liability"
+        features: ["Zero Liability", "Statutory Compliance", "Quick Scalability"],
+        color: "orange"
     },
     {
         title: "Industrial Support",
-        desc: "Specialized teams for shutdowns, material handling & projects.",
+        desc: "Specialized operational support for manufacturing and logistics centers.",
         icon: Settings,
-        colSpan: "lg:col-span-2",
-        gradient: "from-purple-500/10 to-transparent",
-        stats: "Safety First"
+        features: ["Project Management", "Material Handling", "Site Operations"],
+        color: "purple"
+    },
+    {
+        title: "Play Services",
+        desc: "Immersive online gaming platforms and specialized eSports infrastructure solutions.",
+        icon: Gamepad2,
+        features: ["Gaming Portals", "Tournament Hosting", "Infrastructure Design"],
+        color: "pink"
     },
 ];
 
@@ -46,66 +48,73 @@ export default function Services() {
     const { trigger } = useHaptics();
 
     return (
-        <section id="services" className="py-16 md:py-32 bg-slate-50 relative overflow-hidden">
-            {/* Decorative Background Elements */}
-            <div className="absolute top-0 -left-20 w-[500px] h-[500px] bg-electric/5 rounded-full blur-[120px] pointer-events-none"></div>
-            <div className="absolute bottom-0 -right-20 w-[600px] h-[600px] bg-sky-200/20 rounded-full blur-[100px] pointer-events-none"></div>
+        <section id="services" className="py-24 md:py-40 bg-background relative overflow-hidden">
+            {/* Background Texture */}
+            <div className="absolute inset-0 bg-[radial-gradient(#7c3aed_0.5px,transparent_0.5px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-10"></div>
 
             <div className="container px-6 mx-auto relative z-10">
-                <div className="mb-12 md:mb-20 flex flex-col md:flex-row justify-between items-end gap-6">
-                    <div className="max-w-2xl">
-                        <span className="text-electric font-mono text-sm tracking-widest uppercase mb-4 block">
-              // Our Expertise
+                <div className="max-w-4xl mb-20 md:mb-32">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
+                    >
+                        <span className="text-primary font-mono text-xs tracking-[0.3em] uppercase mb-6 block">
+                            Our Core Verticals
                         </span>
-                        <h2 className="text-4xl md:text-5xl font-display font-medium text-midnight leading-tight">
-                            Holistic Workforce <br /> <span className="text-slate-400">Ecosystem.</span>
+                        <h2 className="text-5xl md:text-7xl font-display font-bold text-heading leading-none tracking-tighter mb-8">
+                            Engineered for <br />
+                            <span className="text-secondary/40">Operational Precision.</span>
                         </h2>
-                    </div>
-                    <div className="text-right">
-                        <div className="text-sm font-mono text-slate-400 mb-2">OPERATIONAL STATUS</div>
-                        <div className="flex items-center gap-2 justify-end">
-                            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                            <span className="text-midnight font-bold">READY TO DEPLOY</span>
-                        </div>
-                    </div>
+                        <p className="text-xl text-text/70 max-w-xl font-light">
+                            We provide high-impact workforce solutions integrated with modern compliance standards to drive your business forward.
+                        </p>
+                    </motion.div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
                     {services.map((service, idx) => (
                         <motion.div
                             key={idx}
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1, duration: 0.5 }}
+                            transition={{ delay: idx * 0.1, duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
                             viewport={{ once: true }}
-                            className={`group relative p-6 md:p-8 rounded-3xl border border-slate-200 bg-white hover:border-electric/30 hover:shadow-lg transition-all duration-300 active:scale-[0.98] cursor-pointer touch-manipulation ${service.colSpan}`}
+                            className="group relative h-full"
                             onClick={() => {
                                 trigger("light");
                                 router.push('/services');
                             }}
                         >
-                            {/* Hover Gradient */}
-                            <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl`}></div>
+                            <div className="glass-card rounded-[32px] p-8 md:p-12 h-full transition-all duration-500 hover:scale-[1.01] hover:shadow-2xl hover:border-primary/20 cursor-pointer overflow-hidden group">
+                                {/* Subtle Hover Gradient */}
+                                <div className="absolute -inset-1 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                            <div className="relative z-10 flex flex-col h-full justify-between">
-                                <div className="mb-8">
-                                    <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 mb-6 group-hover:scale-110 group-hover:bg-white group-hover:text-electric transition-all duration-300 shadow-sm">
-                                        <service.icon size={24} />
+                                <div className="relative z-10 flex flex-col h-full">
+                                    <div className="flex justify-between items-start mb-12">
+                                        <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center text-white scale-100 group-hover:scale-110 group-hover:bg-primary transition-all duration-500 shadow-xl">
+                                            <service.icon size={32} strokeWidth={1.5} />
+                                        </div>
+                                        <div className="w-12 h-12 rounded-full border border-secondary/20 flex items-center justify-center text-secondary group-hover:border-primary group-hover:text-primary transition-all duration-500 -rotate-45 group-hover:rotate-0">
+                                            <ArrowUpRight size={24} />
+                                        </div>
                                     </div>
-                                    <h3 className="text-2xl font-bold text-midnight mb-3 group-hover:text-electric transition-colors">
+
+                                    <h3 className="text-3xl font-display font-bold text-heading mb-4 group-hover:text-primary transition-colors">
                                         {service.title}
                                     </h3>
-                                    <p className="text-slate-600 leading-relaxed max-w-sm">
+                                    <p className="text-text/70 text-lg mb-8 leading-relaxed font-light">
                                         {service.desc}
                                     </p>
-                                </div>
 
-                                <div className="flex items-center justify-between pt-8 border-t border-slate-100">
-                                    <div className="px-3 py-1 rounded-full bg-slate-50 border border-slate-100 text-xs font-mono text-electric font-medium">
-                                        {service.stats}
-                                    </div>
-                                    <div className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 group-hover:bg-electric group-hover:text-white group-hover:border-electric transition-all -rotate-45 group-hover:rotate-0">
-                                        <ArrowUpRight size={16} />
+                                    <div className="mt-auto space-y-3">
+                                        {service.features.map((feature, fIdx) => (
+                                            <div key={fIdx} className="flex items-center gap-3 text-sm text-text/80 font-medium opacity-80 group-hover:opacity-100 transition-opacity">
+                                                <CheckCircle2 size={16} className="text-primary" />
+                                                {feature}
+                                            </div>
+                                        ))}
                                     </div>
                                 </div>
                             </div>

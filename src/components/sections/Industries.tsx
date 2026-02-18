@@ -1,43 +1,47 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Factory, Truck, Building2, HardHat, CheckCircle, ChevronRight, Briefcase } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Factory, Truck, Building2, HardHat, ChevronRight, Briefcase, Boxes } from "lucide-react";
 import { useHaptics } from "@/hooks/useHaptics";
 
 const industries = [
     {
         name: "Manufacturing",
         icon: Factory,
-        desc: "Skilled operators & helpers for assembly lines.",
-        color: "bg-blue-500",
+        desc: "Precision staffing for high-output assembly lines and complex production units.",
+        color: "blue"
     },
     {
-        name: "Warehousing & Logistics",
+        name: "Logistics",
         icon: Truck,
-        desc: "Loaders, packers, and forklift operators.",
-        color: "bg-orange-500",
+        desc: "Optimized workforce for rapid fulfillment centers and distribution hubs.",
+        color: "orange"
     },
     {
-        name: "Real Estate & Construction",
+        name: "Construction",
         icon: HardHat,
-        desc: "Masons, electricians, and site supervisors.",
-        color: "bg-yellow-500",
+        desc: "Certified technical staff and supervisors for large-scale real estate projects.",
+        color: "indigo"
     },
     {
-        name: "Corporate & IT Parks",
+        name: "Corporate",
         icon: Building2,
-        desc: "Facility management & security personnel.",
-        color: "bg-indigo-500",
+        desc: "Elite facility management and support services for modern business districts.",
+        color: "sky"
     },
     {
-        name: "Retail & Hospitality",
+        name: "Retail",
         icon: Briefcase,
-        desc: "Front desk, housekeeping, and support staff.",
-        color: "bg-pink-500",
+        desc: "Dynamic personnel for high-traffic retail environments and hospitality chains.",
+        color: "rose"
     },
+    {
+        name: "Specialized",
+        icon: Boxes,
+        desc: "Custom workforce strategies for unique industrial requirements and projects.",
+        color: "amber"
+    }
 ];
 
 export default function Industries() {
@@ -45,99 +49,73 @@ export default function Industries() {
     const { trigger } = useHaptics();
 
     return (
-        <section id="industries" className="py-12 md:py-24 bg-white relative overflow-hidden">
-            {/* Background Elements */}
-            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-slate-100 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-            <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-electric/5 rounded-full blur-[100px] pointer-events-none"></div>
-
-            {/* Subtle Grid Overlay */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(76,111,255,0.03)_1.5px,transparent_1.5px)] bg-[size:40px_40px] pointer-events-none"></div>
+        <section id="industries" className="py-24 md:py-48 bg-background relative overflow-hidden">
+            {/* Massive Background Glows */}
+            <div className="absolute top-0 right-0 w-[1000px] h-[1000px] bg-primary/5 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-secondary/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
 
             <div className="container px-6 mx-auto relative z-10">
-                <div className="text-center mb-10 md:mb-16">
-                    <motion.span
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                <div className="grid lg:grid-cols-2 gap-16 mb-24 items-end">
+                    <motion.div
+                        initial={{ opacity: 0, x: -30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        className="text-electric font-mono text-xs tracking-widest uppercase mb-4 block"
+                        transition={{ duration: 0.8 }}
                     >
-                        Sectors We Serve
-                    </motion.span>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="text-3xl md:text-5xl font-display font-bold text-midnight mb-6"
-                    >
-                        Specialized Workforce for <br /> <span className="text-electric">Every Major Industry.</span>
-                    </motion.h2>
+                        <span className="text-primary font-mono text-xs tracking-[0.4em] uppercase mb-6 block">Industry Coverage</span>
+                        <h2 className="text-5xl md:text-7xl font-display font-bold text-heading tracking-tight leading-none">
+                            Deep Expertise <br />
+                            <span className="text-secondary/50">Across All Sectors.</span>
+                        </h2>
+                    </motion.div>
                     <motion.p
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, x: 30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                        className="text-slate-600 max-w-2xl mx-auto text-lg"
+                        transition={{ duration: 0.8, delay: 0.2 }}
+                        className="text-xl text-text/70 font-light leading-relaxed"
                     >
-                        We understand the unique demands of different sectors. Our recruitment process is tailored to find the right fit for your specific industry needs.
+                        Our specialized recruitment protocols ensure that we deliver industry-specific talent that understands your operational unique environment.
                     </motion.p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {industries.map((industry, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
-                            transition={{ delay: i * 0.1 }}
-                            className="bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-lg hover:border-electric/30 transition-all group relative overflow-hidden cursor-pointer active:scale-[0.98] touch-manipulation"
+                            transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
+                            className="group"
                             onClick={() => {
                                 trigger("light");
                                 router.push('/industries');
                             }}
                         >
-                            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                                <industry.icon size={80} className="text-midnight" />
-                            </div>
+                            <div className="glass-card h-full rounded-[40px] p-10 border-white/50 hover:border-primary/30 hover:shadow-2xl transition-all duration-500 cursor-pointer overflow-hidden relative">
+                                {/* Large Faded Icon Background */}
+                                <div className="absolute -bottom-8 -right-8 opacity-[0.03] group-hover:opacity-[0.08] group-hover:scale-110 transition-all duration-700">
+                                    <industry.icon size={200} />
+                                </div>
 
-                            <div className={`w-12 h-12 ${industry.color} rounded-xl flex items-center justify-center text-white mb-6 shadow-md group-hover:scale-110 transition-transform`}>
-                                <industry.icon size={24} />
-                            </div>
+                                <div className="relative z-10">
+                                    <div className="w-16 h-16 rounded-3xl bg-white shadow-xl flex items-center justify-center text-text mb-10 group-hover:bg-primary group-hover:text-white transition-all duration-500 border border-secondary/10">
+                                        <industry.icon size={28} strokeWidth={1.5} />
+                                    </div>
 
-                            <h3 className="text-xl font-bold text-midnight mb-2">{industry.name}</h3>
-                            <p className="text-slate-600 mb-6 text-sm">{industry.desc}</p>
+                                    <h3 className="text-3xl font-display font-bold text-heading mb-4">{industry.name}</h3>
+                                    <p className="text-text/60 text-lg mb-8 font-light leading-relaxed">
+                                        {industry.desc}
+                                    </p>
 
-                            <div
-                                className="flex items-center text-electric text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity -translate-x-4 group-hover:translate-x-0 duration-300 cursor-pointer"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    trigger("light");
-                                    router.push('/industries');
-                                }}
-                            >
-                                Explore Sector Details <ChevronRight size={16} className="ml-1" />
+                                    <div className="flex items-center text-primary text-sm font-bold opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300">
+                                        Explore Sector <ChevronRight size={18} className="ml-1" />
+                                    </div>
+                                </div>
                             </div>
                         </motion.div>
                     ))}
-
-                    {/* CTA Card */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.5 }}
-                        className="bg-midnight rounded-2xl p-6 flex flex-col justify-center items-center text-center relative overflow-hidden group"
-                    >
-                        <div className="absolute inset-0 bg-electric/10 group-hover:bg-electric/20 transition-colors"></div>
-                        <div className="relative z-10">
-                            <h3 className="text-xl font-bold text-white mb-2">Your Industry Not Listed?</h3>
-                            <p className="text-slate-300 mb-6 text-sm">We provide custom workforce solutions for niche sectors.</p>
-                            <Button variant="default" size="sm" onClick={() => router.push('/contact')}>
-                                Contact Us
-                            </Button>
-                        </div>
-                    </motion.div>
                 </div>
             </div>
         </section>

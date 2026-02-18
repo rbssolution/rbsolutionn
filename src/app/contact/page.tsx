@@ -1,82 +1,82 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, MessageCircle, Clock, Globe } from "lucide-react";
+import { Mail, MessageCircle, Clock, ShieldCheck } from "lucide-react";
 import Contact from "@/components/sections/Contact";
 
 export default function ContactPage() {
     return (
-        <main className="pt-20 md:pt-32 min-h-screen bg-slate-50">
-            <div className="container px-6 mx-auto py-10 md:py-20">
-                <div className="grid lg:grid-cols-12 gap-16 items-start">
+        <main className="pt-20 md:pt-32 min-h-screen bg-background">
+            <div className="container px-4 sm:px-6 mx-auto py-10 md:py-20">
+                {/* Header */}
+                <div className="text-center mb-12 md:mb-16">
+                    <motion.span
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="text-primary font-mono text-xs sm:text-sm tracking-widest uppercase mb-4 block"
+                    >
+                        Connect With Us
+                    </motion.span>
+                    <motion.h1
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 }}
+                        className="text-4xl sm:text-5xl md:text-7xl font-display font-medium text-heading tracking-tight leading-tight mb-4 md:mb-6"
+                    >
+                        Let&apos;s Start a <span className="text-primary">Partnership.</span>
+                    </motion.h1>
+                    <motion.p
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 }}
+                        className="text-base sm:text-lg text-text/70 max-w-xl mx-auto"
+                    >
+                        Whether you&apos;re scaling a warehouse or looking for professional facility management, our team is ready to deliver.
+                    </motion.p>
+                </div>
+
+                <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
                     {/* Left side info */}
-                    <div className="lg:col-span-5 pt-8">
-                        <motion.span
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            className="text-electric font-mono text-sm tracking-widest uppercase mb-4 block"
-                        >
-                            Connect With Us
-                        </motion.span>
-                        <motion.h1
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 }}
-                            className="text-5xl md:text-7xl font-display font-medium text-midnight tracking-tight leading-tight mb-8"
-                        >
-                            Let's Start a <span className="text-electric">Partnership.</span>
-                        </motion.h1>
-                        <motion.p
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="text-lg text-slate-600 mb-12"
-                        >
-                            Whether you're scaling a warehouse or looking for professional facility management, our team is ready to deliver.
-                        </motion.p>
-
-                        <div className="grid gap-8">
-                            {[
-                                { icon: MapPin, title: "Our Headquarters", detail: "123, Industrial Area, Vijay Nagar, Indore, MP 452010" },
-                                { icon: Phone, title: "Phone / WhatsApp", detail: "+91 98765 43210" },
-                                { icon: Mail, title: "Email Support", detail: "info@weworkindia.com" },
-                                { icon: Clock, title: "Operating Hours", detail: "Mon - Sat: 09:00 AM - 07:00 PM" }
-                            ].map((item, i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 0.3 + (i * 0.1) }}
-                                    className="flex gap-6 items-start group"
-                                >
-                                    <div className="w-12 h-12 bg-white rounded-xl border border-slate-200 flex items-center justify-center text-slate-400 group-hover:text-electric group-hover:border-electric/30 transition-all shadow-sm">
-                                        <item.icon size={24} />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold text-midnight mb-1">{item.title}</h3>
-                                        <p className="text-slate-500 text-sm leading-relaxed">{item.detail}</p>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-
-                        <div className="mt-16 p-8 bg-midnight rounded-3xl text-white relative overflow-hidden">
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-electric/20 rounded-full blur-[40px]"></div>
-                            <div className="relative z-10 flex items-center gap-6">
-                                <div className="w-14 h-14 bg-electric rounded-full flex items-center justify-center">
-                                    <MessageCircle size={32} />
+                    <div className="lg:col-span-5 space-y-6">
+                        {[
+                            { icon: Mail, title: "Email Support", detail: "wework1994@gmail.com" },
+                            { icon: ShieldCheck, title: "GSTIN", detail: "07ATCPH6231M1ZN" },
+                            { icon: Clock, title: "Operating Hours", detail: "Mon – Sat: 09:00 AM – 07:00 PM" }
+                        ].map((item, i) => (
+                            <motion.div
+                                key={i}
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 0.3 + (i * 0.1) }}
+                                className="flex gap-4 sm:gap-6 items-start group bg-white rounded-2xl p-4 sm:p-6 border border-secondary/10 shadow-sm hover:shadow-md transition-all"
+                            >
+                                <div className="w-11 h-11 sm:w-12 sm:h-12 bg-background rounded-xl border border-secondary/10 flex items-center justify-center text-text/40 group-hover:text-primary group-hover:border-primary/30 transition-all shadow-sm shrink-0">
+                                    <item.icon size={22} />
                                 </div>
                                 <div>
-                                    <div className="font-bold text-lg">Instant Support</div>
-                                    <p className="text-slate-400 text-sm">Average response time: 30 minutes</p>
+                                    <h3 className="font-bold text-heading mb-1 text-sm sm:text-base">{item.title}</h3>
+                                    <p className="text-text/60 text-xs sm:text-sm leading-relaxed break-all">{item.detail}</p>
+                                </div>
+                            </motion.div>
+                        ))}
+
+                        <div className="p-6 sm:p-8 bg-text rounded-3xl text-white relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-[40px]"></div>
+                            <div className="relative z-10 flex items-center gap-4 sm:gap-6">
+                                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary rounded-full flex items-center justify-center shrink-0">
+                                    <MessageCircle size={28} />
+                                </div>
+                                <div>
+                                    <div className="font-bold text-base sm:text-lg">Instant Support</div>
+                                    <p className="text-white/40 text-xs sm:text-sm">Average response time: 30 minutes</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {/* Right side form - reusing component */}
+                    {/* Right side form */}
                     <div className="lg:col-span-7">
-                        <div className="bg-white rounded-[2rem] md:rounded-[2.5rem] border border-slate-200 shadow-2xl overflow-hidden p-6 md:p-12">
+                        <div className="bg-white rounded-[1.5rem] sm:rounded-[2rem] md:rounded-[2.5rem] border border-secondary/10 shadow-2xl overflow-hidden p-5 sm:p-8 md:p-12">
                             <Contact minimal={true} />
                         </div>
                     </div>

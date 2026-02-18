@@ -7,25 +7,25 @@ import { cn } from "@/lib/utils";
 import { useHaptics } from "@/hooks/useHaptics";
 
 const buttonVariants = cva(
-    "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 uppercase tracking-wider active:scale-95 touch-manipulation select-none",
+    "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 uppercase tracking-widest active:scale-95 touch-manipulation select-none",
     {
         variants: {
             variant: {
-                default: "bg-electric text-white hover:bg-electric-hover shadow-[0_0_20px_rgba(76,111,255,0.3)] hover:shadow-[0_0_30px_rgba(76,111,255,0.5)] transition-all duration-300",
+                default: "bg-cta text-white hover:opacity-90 shadow-[0_4px_14px_rgba(249,115,22,0.39)] transition-all duration-300",
                 destructive:
-                    "bg-red-500 text-destructive-foreground hover:bg-red-500/90",
+                    "bg-red-500 text-white hover:bg-red-600",
                 outline:
-                    "border border-platinum/20 bg-transparent hover:bg-platinum/10 text-platinum",
+                    "border-2 border-primary bg-transparent hover:bg-primary/10 text-primary",
                 secondary:
-                    "bg-platinum/10 text-platinum backdrop-blur-md border border-platinum/10 hover:bg-platinum/20",
-                ghost: "hover:bg-accent hover:text-accent-foreground",
+                    "bg-transparent text-primary border-2 border-primary hover:bg-primary/10",
+                ghost: "hover:bg-primary/10 text-text",
                 link: "text-primary underline-offset-4 hover:underline",
-                neon: "bg-neon text-midnight font-bold hover:bg-white shadow-[0_0_20px_rgba(0,229,255,0.4)] hover:shadow-[0_0_30px_rgba(0,229,255,0.7)] transition-all duration-300",
+                neon: "bg-cta text-white font-bold hover:bg-white hover:text-cta shadow-[0_0_20px_rgba(249,115,22,0.4)] transition-all duration-300",
             },
             size: {
-                default: "h-10 px-8 py-2",
-                sm: "h-9 rounded-md px-3",
-                lg: "h-14 rounded-md px-10 text-base",
+                default: "h-12 px-8 py-2",
+                sm: "h-9 rounded-md px-4",
+                lg: "h-16 rounded-xl px-12 text-lg",
                 icon: "h-10 w-10",
             },
         },
