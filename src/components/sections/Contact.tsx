@@ -78,7 +78,7 @@ export default function Contact({ minimal = false }: { minimal?: boolean }) {
                 <motion.div
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="text-center p-8 bg-white/80 backdrop-blur-xl rounded-2xl border border-primary/20 shadow-xl"
+                    className="text-center p-6 sm:p-10 bg-white/80 backdrop-blur-xl rounded-2xl border border-primary/20 shadow-xl max-w-[90vw]"
                 >
                     <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
                         <CheckCircle className="w-10 h-10 text-green-500" />
@@ -104,7 +104,7 @@ export default function Contact({ minimal = false }: { minimal?: boolean }) {
     }
 
     const formContent = (
-        <div className={`max-w-4xl mx-auto bg-white/60 backdrop-blur-lg border border-secondary/10 rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl ${minimal ? "shadow-none border-none bg-transparent backdrop-blur-none p-0" : ""}`}>
+        <div className={`max-w-4xl mx-auto bg-white/60 backdrop-blur-lg border border-secondary/10 rounded-[2rem] p-5 sm:p-8 md:p-12 shadow-2xl ${minimal ? "shadow-none border-none bg-transparent backdrop-blur-none p-0" : ""}`}>
             {!minimal && (
                 <div className="text-center mb-10 md:mb-12">
                     <span className="text-primary font-mono text-sm tracking-widest uppercase mb-4 block">Get Started</span>
@@ -122,7 +122,7 @@ export default function Contact({ minimal = false }: { minimal?: boolean }) {
                 {/* ── Enquiry Type Toggle ── */}
                 <div className="space-y-3">
                     <label className="text-sm font-semibold text-text/80 block">Enquiry Type</label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 p-1.5 bg-background rounded-2xl border border-secondary/20">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 p-1.5 bg-background rounded-2xl border border-secondary/20">
                         {enquiryTypes.map((type) => {
                             const isActive = enquiryType === type.value;
                             return (
@@ -159,7 +159,7 @@ export default function Contact({ minimal = false }: { minimal?: boolean }) {
                     <label className="text-sm font-medium text-text/80">Full Name</label>
                     <input
                         {...register("name", { required: true })}
-                        className="w-full bg-background border border-secondary/20 rounded-xl px-4 py-3 text-base text-text focus:outline-none focus:border-primary transition-colors focus:bg-white"
+                        className="w-full bg-background border border-secondary/20 rounded-xl px-4 py-3.5 text-base text-text focus:outline-none focus:border-primary transition-colors focus:bg-white"
                         placeholder="John Doe"
                     />
                     {errors.name && <span className="text-xs text-red-500">Name is required</span>}
@@ -170,7 +170,7 @@ export default function Contact({ minimal = false }: { minimal?: boolean }) {
                     <label className="text-sm font-medium text-text/80">Service Needed</label>
                     <select
                         {...register("service", { required: true })}
-                        className="w-full bg-background border border-secondary/20 rounded-xl px-4 py-3 text-base text-text focus:outline-none focus:border-primary transition-colors focus:bg-white"
+                        className="w-full bg-background border border-secondary/20 rounded-xl px-4 py-3.5 text-base text-text focus:outline-none focus:border-primary transition-colors focus:bg-white"
                     >
                         <option value="">Select a Service</option>
                         <option value="Manpower Supply">Manpower Supply</option>

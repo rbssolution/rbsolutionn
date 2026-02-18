@@ -24,6 +24,13 @@ export const metadata: Metadata = {
   title: "We Work India Enterprises | Manpower & Industrial Solutions",
   description:
     "Leading provider of skilled workforce, facility management, and industrial support across India. 100% compliant, reliable, and efficient.",
+  icons: {
+    icon: [
+      { url: "/logo.png", href: "/logo.png" },
+    ],
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 import PageTransition from "@/components/layout/PageTransition";
