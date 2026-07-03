@@ -56,14 +56,14 @@ export default function Navbar() {
                 className="fixed top-0 left-0 right-0 z-[100] px-6 py-4 md:py-6 pointer-events-none"
             >
                 <div className={`container mx-auto max-w-7xl transition-all duration-700 pointer-events-auto rounded-[32px] flex items-center justify-between px-8 border ${scrolled
-                    ? "h-20 bg-white/80 backdrop-blur-2xl shadow-[0_20px_50px_rgba(124,58,237,0.1)] scale-[0.97] border-primary/20 mt-4"
-                    : "h-24 bg-white/40 backdrop-blur-md border-white/40 shadow-xl mt-0"
+                    ? "h-20 bg-white/85 backdrop-blur-2xl shadow-[0_20px_50px_rgba(30,64,175,0.08)] scale-[0.97] border-primary/15 mt-4"
+                    : "h-24 bg-white/50 backdrop-blur-md border-primary/5 shadow-xl mt-0"
                     }`}>
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-2 group" onClick={() => trigger("light")}>
                         <img
-                            src="/logo.png"
-                            alt="We Work India Logo"
+                            src="/logo.svg"
+                            alt="Raghavendra BPO Solution Logo"
                             className={`transition-all duration-700 object-contain ${scrolled ? "h-10 md:h-14" : "h-14 md:h-20"}`}
                         />
                     </Link>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MessageCircle, Clock, ShieldCheck } from "lucide-react";
+import { Mail, MessageCircle, Clock, ShieldCheck, Phone } from "lucide-react";
 import Contact from "@/components/sections/Contact";
 
 export default function ContactPage() {
@@ -39,8 +39,9 @@ export default function ContactPage() {
                     {/* Left side info */}
                     <div className="lg:col-span-5 space-y-6">
                         {[
-                            { icon: Mail, title: "Email Support", detail: "wework1994@gmail.com" },
-                            { icon: ShieldCheck, title: "GSTIN", detail: "07ATCPH6231M1ZN" },
+                            { icon: Mail, title: "Email Support", detail: "raghuvendrabposulution@gmail.com" },
+                            { icon: Phone, title: "Phone", detail: "+91 8750454030" },
+                            { icon: ShieldCheck, title: "UDYAM Registration", detail: "UDYAM-UP-28-0191694" },
                             { icon: Clock, title: "Operating Hours", detail: "Mon – Sat: 09:00 AM – 07:00 PM" }
                         ].map((item, i) => (
                             <motion.div
@@ -48,9 +49,9 @@ export default function ContactPage() {
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.3 + (i * 0.1) }}
-                                className="flex gap-4 sm:gap-6 items-start group bg-white rounded-2xl p-5 sm:p-6 border border-secondary/10 shadow-sm hover:shadow-md transition-all sm:flex-row"
+                                className="flex gap-4 sm:gap-6 items-start group bg-white rounded-2xl p-5 sm:p-6 border border-primary/10 shadow-sm hover:shadow-md transition-all sm:flex-row"
                             >
-                                <div className="w-11 h-11 sm:w-12 sm:h-12 bg-background rounded-xl border border-secondary/10 flex items-center justify-center text-text/40 group-hover:text-primary group-hover:border-primary/30 transition-all shadow-sm shrink-0">
+                                <div className="w-11 h-11 sm:w-12 sm:h-12 bg-background rounded-xl border border-primary/10 flex items-center justify-center text-text/40 group-hover:text-primary group-hover:border-primary/30 transition-all shadow-sm shrink-0">
                                     <item.icon size={22} />
                                 </div>
                                 <div>
@@ -60,15 +61,15 @@ export default function ContactPage() {
                             </motion.div>
                         ))}
 
-                        <div className="p-6 sm:p-8 bg-text rounded-3xl text-white relative overflow-hidden">
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-[40px]"></div>
+                        <div className="p-6 sm:p-8 bg-gradient-to-br from-primary to-primary/90 rounded-3xl text-white relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-cta/20 rounded-full blur-[40px]"></div>
                             <div className="relative z-10 flex flex-row items-center gap-4 sm:gap-6">
-                                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary rounded-full flex items-center justify-center shrink-0">
+                                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-full flex items-center justify-center shrink-0">
                                     <MessageCircle size={28} />
                                 </div>
                                 <div className="min-w-0">
                                     <div className="font-bold text-base sm:text-lg">Instant Support</div>
-                                    <p className="text-white/40 text-xs sm:text-sm">Response time: ~30 mins</p>
+                                    <p className="text-white/60 text-xs sm:text-sm">Response time: ~30 mins</p>
                                 </div>
                             </div>
                         </div>
@@ -76,7 +77,7 @@ export default function ContactPage() {
 
                     {/* Right side form */}
                     <div className="lg:col-span-7">
-                        <div className="bg-white rounded-[1.5rem] sm:rounded-[2rem] md:rounded-[2.5rem] border border-secondary/10 shadow-2xl overflow-hidden p-5 sm:p-8 md:p-12">
+                        <div className="bg-white rounded-[1.5rem] sm:rounded-[2rem] md:rounded-[2.5rem] border border-primary/10 shadow-2xl overflow-hidden p-5 sm:p-8 md:p-12">
                             <Contact minimal={true} />
                         </div>
                     </div>

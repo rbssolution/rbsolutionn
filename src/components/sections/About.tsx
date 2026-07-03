@@ -37,7 +37,7 @@ export default function About() {
                             transition={{ delay: 0.2 }}
                             className="text-xl md:text-2xl text-text/70 max-w-3xl mx-auto leading-relaxed font-light"
                         >
-                            We Work India Enterprises is a professionally managed services firm specializing in
+                            Raghavendra BPO Solution is a professionally managed services firm specializing in
                             high-scale manpower outsourcing and industrial operations. We bridge the gap
                             between infrastructure demands and human potential.
                         </motion.p>
@@ -57,7 +57,7 @@ export default function About() {
                             { label: "Scale", value: "PAN INDIA", icon: Globe2 },
                         ].map((stat, i) => (
                             <div key={i} className="flex flex-col items-center group">
-                                <div className="w-12 h-12 rounded-2xl bg-white/50 flex items-center justify-center text-secondary group-hover:bg-primary group-hover:text-white transition-all duration-500 mb-6 border border-secondary/10">
+                                <div className="w-12 h-12 rounded-2xl bg-white/60 flex items-center justify-center text-secondary group-hover:bg-primary group-hover:text-white transition-all duration-500 mb-6 border border-primary/10">
                                     <stat.icon size={24} strokeWidth={1.5} />
                                 </div>
                                 <div className="text-4xl font-display font-bold text-heading mb-2">{stat.value}</div>
@@ -76,7 +76,7 @@ export default function About() {
                         <Button
                             variant="outline"
                             size="lg"
-                            className="h-16 px-12 rounded-2xl text-text border-secondary/20 hover:border-primary hover:text-primary group text-lg transition-all"
+                            className="h-16 px-12 rounded-2xl text-text border-primary/20 hover:border-primary hover:text-primary group text-lg transition-all"
                             onClick={() => router.push('/about')}
                         >
                             Our Full Operational Story <ArrowRight size={20} className="ml-3 group-hover:translate-x-1 transition-transform" />
@@ -86,8 +86,8 @@ export default function About() {
             </div>
 
             {/* Split Decorative Element */}
-            <div className="absolute top-1/2 left-0 w-32 h-[1px] bg-secondary/10 hidden lg:block"></div>
-            <div className="absolute top-1/2 right-0 w-32 h-[1px] bg-secondary/10 hidden lg:block"></div>
+            <div className="absolute top-1/2 left-0 w-32 h-[1px] bg-primary/10 hidden lg:block"></div>
+            <div className="absolute top-1/2 right-0 w-32 h-[1px] bg-primary/10 hidden lg:block"></div>
         </section>
     );
 }

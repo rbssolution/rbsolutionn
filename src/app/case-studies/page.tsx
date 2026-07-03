@@ -89,7 +89,7 @@ export default function CaseStudiesPage() {
                                     </div>
                                 </div>
 
-                                <div className="mt-8 md:mt-12 p-5 sm:p-8 bg-background border border-secondary/10 rounded-3xl flex items-center gap-5 sm:gap-8 group hover:bg-white hover:shadow-xl transition-all">
+                                <div className="mt-8 md:mt-12 p-5 sm:p-8 bg-white border border-primary/10 rounded-3xl flex items-center gap-5 sm:gap-8 group hover:shadow-xl transition-all">
                                     <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
                                         <TrendingUp size={32} />
                                     </div>
@@ -102,23 +102,24 @@ export default function CaseStudiesPage() {
 
                             <div className={`relative h-[260px] sm:h-[380px] md:h-[500px] rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden group shadow-2xl ${i % 2 !== 0 ? "lg:order-1" : ""}`}>
                                 <img src={cs.image} alt={cs.client} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                                <div className="absolute inset-0 bg-text/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                             </div>
                         </motion.div>
                     ))}
                 </div>
 
-                <div className="mt-16 md:mt-32 p-8 sm:p-12 bg-text rounded-[2rem] sm:rounded-[3rem] text-white overflow-hidden relative shadow-2xl shadow-primary/20">
-                    <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] translate-x-1/2 translate-y-1/2"></div>
+                {/* CTA — Light Mode */}
+                <div className="mt-16 md:mt-32 p-8 sm:p-12 bg-gradient-to-br from-primary to-primary/90 rounded-[2rem] sm:rounded-[3rem] text-white overflow-hidden relative shadow-2xl shadow-primary/15">
+                    <div className="absolute bottom-0 right-0 w-96 h-96 bg-cta/20 rounded-full blur-[100px] translate-x-1/2 translate-y-1/2"></div>
                     <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
                         <div className="max-w-xl">
                             <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-medium mb-4 md:mb-6">Want to see more industry-specific cases?</h2>
-                            <p className="text-white/60 text-lg">Download our master case study deck with detailed metrics and references.</p>
+                            <p className="text-white/70 text-lg">Download our master case study deck with detailed metrics and references.</p>
                         </div>
                         <Button
                             variant="default"
                             size="lg"
-                            className="whitespace-nowrap bg-cta hover:bg-white hover:text-cta transition-all"
+                            className="whitespace-nowrap bg-cta hover:bg-white hover:text-primary transition-all"
                             onClick={() => router.push('/contact')}
                         >
                             Download Case Deck

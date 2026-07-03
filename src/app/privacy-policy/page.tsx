@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
                 <div className="prose prose-purple lg:prose-lg text-text/70">
                     <p>Last updated: February 2026</p>
                     <p>
-                        At We Work India Enterprises, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website or use our services.
+                        At Raghavendra BPO Solution, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website or use our services.
                     </p>
                     {/* Add more privacy policy content here */}
                 </div>

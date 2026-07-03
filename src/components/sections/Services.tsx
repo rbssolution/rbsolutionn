@@ -50,7 +50,7 @@ export default function Services() {
     return (
         <section id="services" className="py-24 md:py-40 bg-background relative overflow-hidden">
             {/* Background Texture */}
-            <div className="absolute inset-0 bg-[radial-gradient(#7c3aed_0.5px,transparent_0.5px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-10"></div>
+            <div className="absolute inset-0 bg-[radial-gradient(#1E40AF_0.5px,transparent_0.5px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-[0.06]"></div>
 
             <div className="container px-6 mx-auto relative z-10">
                 <div className="max-w-4xl mb-20 md:mb-32">

@@ -11,7 +11,7 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                default: "bg-cta text-white hover:opacity-90 shadow-[0_4px_14px_rgba(249,115,22,0.39)] transition-all duration-300",
+                default: "bg-cta text-white hover:opacity-90 shadow-[0_4px_14px_rgba(249,115,22,0.3)] transition-all duration-300",
                 destructive:
                     "bg-red-500 text-white hover:bg-red-600",
                 outline:

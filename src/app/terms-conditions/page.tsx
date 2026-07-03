@@ -16,7 +16,7 @@ export default function TermsConditionsPage() {
                 <div className="prose prose-purple lg:prose-lg text-text/70">
                     <p>Last updated: February 2026</p>
                     <p>
-                        Welcome to We Work India Enterprises. By accessing or using our website and services, you agree to be bound by these Terms & Conditions.
+                        Welcome to Raghavendra BPO Solution. By accessing or using our website and services, you agree to be bound by these Terms & Conditions.
                     </p>
                     {/* Add more terms content here */}
                 </div>

@@ -29,7 +29,7 @@ function useCounter(target: number, duration: number = 2, delay: number = 0) {
 
 // Live activity feed items
 const activityItems = [
-    { icon: CheckCircle2, color: "text-green-500", bg: "bg-green-50", label: "Worker Deployed", loc: "Mumbai, MH", time: "2m ago" },
+    { icon: CheckCircle2, color: "text-green-500", bg: "bg-green-50", label: "Worker Deployed", loc: "Noida, UP", time: "2m ago" },
     { icon: ShieldCheck, color: "text-primary", bg: "bg-primary/10", label: "Compliance Verified", loc: "Pune, MH", time: "5m ago" },
     { icon: Users, color: "text-orange-500", bg: "bg-orange-50", label: "Team Onboarded", loc: "Delhi, NCR", time: "12m ago" },
     { icon: Star, color: "text-yellow-500", bg: "bg-yellow-50", label: "Client Rated 5★", loc: "Bengaluru, KA", time: "18m ago" },
@@ -45,10 +45,10 @@ export default function Hero() {
         <section className="relative w-full min-h-screen pt-28 md:pt-36 pb-16 md:pb-24 overflow-hidden flex flex-col justify-center bg-background">
             {/* Liquid Background Elements */}
             <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                <div className="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-primary/10 rounded-full blur-[120px] animate-pulse-slow"></div>
-                <div className="absolute bottom-[-5%] left-[-5%] w-[40%] h-[40%] bg-secondary/20 rounded-full blur-[100px] animate-float"></div>
+                <div className="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-primary/8 rounded-full blur-[120px] animate-pulse-slow"></div>
+                <div className="absolute bottom-[-5%] left-[-5%] w-[40%] h-[40%] bg-secondary/12 rounded-full blur-[100px] animate-float"></div>
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-primary/5 rounded-full animate-orbit opacity-20"></div>
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-secondary/10 rounded-full opacity-10"></div>
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-secondary/8 rounded-full opacity-10"></div>
             </div>
 
             <div className="container relative z-10 px-6 mx-auto">
@@ -93,7 +93,7 @@ export default function Hero() {
                             <Button
                                 variant="default"
                                 size="lg"
-                                className="h-16 px-12 text-lg shadow-xl hover:shadow-primary/30 transition-all rounded-2xl group relative overflow-hidden"
+                                className="h-16 px-12 text-lg shadow-xl hover:shadow-primary/20 transition-all rounded-2xl group relative overflow-hidden"
                                 onClick={() => router.push('/contact')}
                             >
                                 <span className="relative z-10 flex items-center gap-2">
@@ -102,11 +102,11 @@ export default function Hero() {
                                 <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
                             </Button>
 
-                            <div className="flex items-center gap-4 py-2 px-6 rounded-2xl bg-white/50 border border-secondary/20 backdrop-blur-sm">
+                            <div className="flex items-center gap-4 py-2 px-6 rounded-2xl bg-white/60 border border-primary/10 backdrop-blur-sm">
                                 <ShieldCheck className="text-green-600" size={24} />
                                 <div className="text-left">
                                     <div className="text-[10px] font-mono text-text/40 uppercase tracking-wider">Status</div>
-                                    <div className="text-sm font-bold text-text">ISO 9001 Certified</div>
+                                    <div className="text-sm font-bold text-text">UDYAM Registered</div>
                                 </div>
                             </div>
                         </div>
@@ -143,15 +143,15 @@ export default function Hero() {
                         transition={{ duration: 0.9, ease: "easeOut", delay: 0.2 }}
                     >
                         {/* Ambient glow */}
-                        <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-primary/8 blur-[90px] rounded-full pointer-events-none" />
+                        <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-primary/6 blur-[90px] rounded-full pointer-events-none" />
 
                         {/* Main Dashboard Card */}
                         <div
                             className="relative rounded-3xl overflow-hidden shadow-2xl"
                             style={{
-                                background: "rgba(255,255,255,0.72)",
+                                background: "rgba(255,255,255,0.78)",
                                 backdropFilter: "blur(24px)",
-                                border: "1px solid rgba(124,58,237,0.12)",
+                                border: "1px solid rgba(30,64,175,0.1)",
                             }}
                         >
                             {/* Top accent line */}
@@ -215,7 +215,7 @@ export default function Hero() {
                                     <div className="flex justify-between">
                                         {["Manufacturing", "Logistics", "Facility", "IT"].map((seg, i) => (
                                             <div key={i} className="flex items-center gap-1">
-                                                <div className="w-1.5 h-1.5 rounded-full" style={{ background: `hsl(${260 + i * 20}, 70%, ${55 + i * 5}%)` }} />
+                                                <div className="w-1.5 h-1.5 rounded-full" style={{ background: `hsl(${210 + i * 15}, 70%, ${40 + i * 8}%)` }} />
                                                 <span className="text-[9px] text-text/40 font-mono">{seg}</span>
                                             </div>
                                         ))}
@@ -256,14 +256,14 @@ export default function Hero() {
                             <div
                                 className="flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl"
                                 style={{
-                                    background: "rgba(255,255,255,0.85)",
+                                    background: "rgba(255,255,255,0.9)",
                                     backdropFilter: "blur(20px)",
-                                    border: "1px solid rgba(124,58,237,0.15)",
+                                    border: "1px solid rgba(30,64,175,0.12)",
                                 }}
                             >
                                 <div className="relative w-10 h-10 flex-shrink-0">
                                     <svg viewBox="0 0 40 40" className="w-10 h-10 -rotate-90">
-                                        <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(124,58,237,0.1)" strokeWidth="3.5" />
+                                        <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(30,64,175,0.1)" strokeWidth="3.5" />
                                         <motion.circle
                                             cx="20" cy="20" r="16" fill="none"
                                             stroke="url(#complianceGrad)" strokeWidth="3.5"
@@ -275,7 +275,7 @@ export default function Hero() {
                                         />
                                         <defs>
                                             <linearGradient id="complianceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                                <stop offset="0%" stopColor="#7C3AED" />
+                                                <stop offset="0%" stopColor="#1E40AF" />
                                                 <stop offset="100%" stopColor="#F97316" />
                                             </linearGradient>
                                         </defs>
@@ -300,9 +300,9 @@ export default function Hero() {
                             <div
                                 className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl shadow-lg"
                                 style={{
-                                    background: "rgba(255,255,255,0.88)",
+                                    background: "rgba(255,255,255,0.92)",
                                     backdropFilter: "blur(16px)",
-                                    border: "1px solid rgba(249,115,22,0.2)",
+                                    border: "1px solid rgba(249,115,22,0.15)",
                                 }}
                             >
                                 <div className="w-7 h-7 rounded-lg bg-orange-50 flex items-center justify-center">

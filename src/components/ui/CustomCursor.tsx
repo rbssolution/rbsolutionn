@@ -38,7 +38,7 @@ export default function CustomCursor() {
     return (
         <>
             <motion.div
-                className="fixed top-0 left-0 w-8 h-8 border border-midnight/50 rounded-full pointer-events-none z-[9999] hidden md:block"
+                className="fixed top-0 left-0 w-8 h-8 border border-primary/50 rounded-full pointer-events-none z-[9999] hidden md:block"
                 style={{
                     x: cursorXSpring,
                     y: cursorYSpring,
@@ -47,7 +47,7 @@ export default function CustomCursor() {
                 }}
             />
             <motion.div
-                className="fixed top-0 left-0 w-2 h-2 bg-midnight rounded-full pointer-events-none z-[9999] hidden md:block"
+                className="fixed top-0 left-0 w-2 h-2 bg-primary rounded-full pointer-events-none z-[9999] hidden md:block"
                 style={{
                     x: cursorXSpring,
                     y: cursorYSpring,

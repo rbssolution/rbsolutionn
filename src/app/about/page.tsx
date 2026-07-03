@@ -8,7 +8,7 @@ const stats = [
     { label: "Personnel Managed", value: "10,000+", icon: Users },
     { label: "Client Satisfaction", value: "98%", icon: Award },
     { label: "Cities Presence", value: "25+", icon: Globe },
-    { label: "Operational Excellence", value: "ISO Certified", icon: ShieldCheck },
+    { label: "Operational Excellence", value: "UDYAM Certified", icon: ShieldCheck },
 ];
 
 const values = [
@@ -58,7 +58,7 @@ export default function AboutPage() {
                                 transition={{ delay: 0.2 }}
                                 className="text-base sm:text-xl text-text/70 leading-relaxed mb-4 md:mb-6"
                             >
-                                We Work India Enterprises was founded with a singular vision: to bridge the gap between India&apos;s immense talent pool and the growing demands of the industrial sector.
+                                Raghavendra BPO Solution was founded with a singular vision: to bridge the gap between India&apos;s immense talent pool and the growing demands of the industrial sector.
                             </motion.p>
                             <motion.p
                                 initial={{ opacity: 0, y: 10 }}
@@ -77,7 +77,7 @@ export default function AboutPage() {
                                     initial={{ opacity: 0, scale: 0.9 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="bg-white border border-secondary/10 rounded-2xl p-4 sm:p-6 flex flex-col items-center text-center group hover:shadow-xl transition-all"
+                                    className="bg-white border border-primary/10 rounded-2xl p-4 sm:p-6 flex flex-col items-center text-center group hover:shadow-xl transition-all"
                                 >
                                     <div className="p-2 sm:p-3 bg-background rounded-xl text-primary mb-3 sm:mb-4 shadow-sm group-hover:scale-110 transition-transform">
                                         <s.icon size={20} />
@@ -99,7 +99,7 @@ export default function AboutPage() {
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="bg-white border border-secondary/10 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 group"
+                            className="bg-white border border-primary/10 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 group"
                         >
                             <div className="w-14 h-14 md:w-20 md:h-20 bg-background rounded-2xl flex items-center justify-center mb-5 md:mb-8 p-3 md:p-4 shadow-lg shadow-primary/10 group-hover:scale-110 transition-transform duration-500">
                                 <img src="/logo/mission.png" alt="Mission Logo" className="w-full h-full object-contain" />
@@ -114,7 +114,7 @@ export default function AboutPage() {
                             initial={{ opacity: 0, x: 20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="bg-white border border-secondary/10 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 group"
+                            className="bg-white border border-primary/10 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 group"
                         >
                             <div className="w-14 h-14 md:w-20 md:h-20 bg-background rounded-2xl flex items-center justify-center mb-5 md:mb-8 p-3 md:p-4 shadow-lg shadow-primary/10 group-hover:scale-110 transition-transform duration-500">
                                 <img src="/logo/vision.png" alt="Vision Logo" className="w-full h-full object-contain" />
@@ -160,7 +160,7 @@ export default function AboutPage() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
-                            className="relative min-h-[300px] sm:min-h-[400px] md:min-h-[550px] bg-background rounded-[2rem] md:rounded-[3.5rem] border border-secondary/20 overflow-hidden shadow-2xl group"
+                            className="relative min-h-[300px] sm:min-h-[400px] md:min-h-[550px] bg-background rounded-[2rem] md:rounded-[3.5rem] border border-primary/10 overflow-hidden shadow-2xl group"
                         >
                             <div className="absolute inset-0 z-0 opacity-80 pointer-events-none">
                                 <iframe
@@ -181,7 +181,7 @@ export default function AboutPage() {
                                     { name: "Delhi", t: "28%", l: "41%" },
                                     { name: "Mumbai", t: "62%", l: "32%" },
                                     { name: "Pune", t: "66%", l: "35%" },
-                                    { name: "Indore", t: "51%", l: "41%" },
+                                    { name: "Noida", t: "29%", l: "43%" },
                                     { name: "Bangalore", t: "82%", l: "44%" },
                                     { name: "Kolkata", t: "51%", l: "74%" },
                                     { name: "Chennai", t: "85%", l: "57%" },
@@ -202,28 +202,28 @@ export default function AboutPage() {
                                             <div className="relative w-4 h-4 bg-white rounded-full flex items-center justify-center border-2 border-primary group-hover:scale-125 transition-transform shadow-lg shadow-primary/50">
                                                 <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
                                             </div>
-                                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 bg-text text-white text-[10px] font-bold px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 pointer-events-none whitespace-nowrap shadow-xl border border-white/10">
+                                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 bg-heading text-white text-[10px] font-bold px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 pointer-events-none whitespace-nowrap shadow-xl border border-white/10">
                                                 {city.name}
-                                                <div className="absolute top-full left-1/2 -translate-x-1/2 border-x-[6px] border-x-transparent border-t-[6px] border-t-text"></div>
+                                                <div className="absolute top-full left-1/2 -translate-x-1/2 border-x-[6px] border-x-transparent border-t-[6px] border-t-heading"></div>
                                             </div>
                                         </div>
                                     </motion.div>
                                 ))}
                             </div>
 
-                            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-white/90 backdrop-blur-md border border-secondary/20 px-3 sm:px-5 py-2 sm:py-3 rounded-full shadow-lg z-30 flex items-center gap-2 sm:gap-3">
+                            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-white/90 backdrop-blur-md border border-primary/10 px-3 sm:px-5 py-2 sm:py-3 rounded-full shadow-lg z-30 flex items-center gap-2 sm:gap-3">
                                 <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
                                 <span className="text-[9px] sm:text-[10px] font-bold text-text tracking-widest uppercase">Live Operational Grid</span>
                             </div>
 
-                            <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-text text-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl shadow-2xl z-30 border border-white/10">
+                            <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-primary text-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl shadow-2xl z-30">
                                 <div className="flex items-center gap-3 sm:gap-4">
                                     <div>
                                         <div className="text-base sm:text-xl font-bold font-mono">25+ Cities</div>
-                                        <div className="text-[8px] sm:text-[9px] text-white/40 uppercase tracking-widest">Active Hubs</div>
+                                        <div className="text-[8px] sm:text-[9px] text-white/60 uppercase tracking-widest">Active Hubs</div>
                                     </div>
                                     <div className="w-[1px] h-6 sm:h-8 bg-white/20"></div>
-                                    <Globe size={20} className="text-secondary" />
+                                    <Globe size={20} className="text-white/80" />
                                 </div>
                             </div>
                         </motion.div>
@@ -245,7 +245,7 @@ export default function AboutPage() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: i * 0.1 }}
-                                className="p-6 md:p-8 border border-secondary/10 rounded-2xl hover:bg-white hover:shadow-xl transition-all"
+                                className="p-6 md:p-8 border border-primary/10 rounded-2xl hover:bg-white hover:shadow-xl transition-all"
                             >
                                 <v.icon size={28} className="text-primary mb-4 md:mb-6" />
                                 <h3 className="text-lg md:text-xl font-bold text-heading mb-3 md:mb-4">{v.title}</h3>

@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #7C3AED;
-  --color-secondary: #A78BFA;
+  --color-primary: #1E40AF;
+  --color-secondary: #3B82F6;
   --color-cta: #F97316;
-  --color-background: #FAF5FF;
-  --color-text: #1A1A1A;
-  --color-heading: #4C1D95;
+  --color-background: #F0F6FF;
+  --color-text: #1E293B;
+  --color-heading: #0F172A;
 
   /* Semantic Overlays */
   --color-midnight: var(--color-heading);
   --color-heading: var(--color-heading);
   --color-electric: var(--color-primary);
-  --color-electric-hover: #6D28D9;
+  --color-electric-hover: #1E3A8A;
   --color-accent: var(--color-cta);
 
-  --color-glass: rgba(255, 255, 255, 0.7);
-  --color-glass-border: rgba(255, 255, 255, 0.2);
+  --color-glass: rgba(255, 255, 255, 0.8);
+  --color-glass-border: rgba(255, 255, 255, 0.3);
 
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -77,21 +77,20 @@
 
 @layer utilities {
   .glass-card {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 32px 0 rgba(124, 58, 237, 0.07);
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(30, 64, 175, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(30, 64, 175, 0.06);
   }
 
   .glass-dark {
-    background: rgba(76, 29, 149, 0.85);
-    /* Deep purple background */
+    background: rgba(30, 64, 175, 0.08);
     backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(30, 64, 175, 0.12);
   }
 
   .text-shadow-glow {
-    text-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+    text-shadow: 0 0 20px rgba(30, 64, 175, 0.25);
   }
 
   .mask-radial {

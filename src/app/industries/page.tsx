@@ -48,10 +48,10 @@ export default function IndustriesPage() {
     const router = useRouter();
     return (
         <main className="pt-20 md:pt-32 min-h-screen bg-background">
-            {/* Hero Section */}
-            <section className="py-12 md:py-20 relative overflow-hidden bg-text text-white">
-                <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1531834357945-f4aa458532c5?auto=format&fit=crop&q=80&w=2071')] bg-cover bg-center"></div>
-                <div className="absolute inset-0 bg-gradient-to-r from-text via-text/80 to-transparent"></div>
+            {/* Hero Section — Light Mode */}
+            <section className="py-12 md:py-20 relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-secondary/5">
+                <div className="absolute inset-0 opacity-[0.04] bg-[url('https://images.unsplash.com/photo-1531834357945-f4aa458532c5?auto=format&fit=crop&q=80&w=2071')] bg-cover bg-center"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent"></div>
 
                 <div className="container px-4 sm:px-6 mx-auto relative z-10">
                     <div className="max-w-3xl">
@@ -66,7 +66,7 @@ export default function IndustriesPage() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 }}
-                            className="text-4xl sm:text-5xl md:text-7xl font-display font-medium tracking-tight mb-5 md:mb-8"
+                            className="text-4xl sm:text-5xl md:text-7xl font-display font-medium text-heading tracking-tight mb-5 md:mb-8"
                         >
                             Driving Success Across <span className="text-primary">Every Sector.</span>
                         </motion.h1>
@@ -74,7 +74,7 @@ export default function IndustriesPage() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="text-base sm:text-xl text-white/70 leading-relaxed mb-8 md:mb-10"
+                            className="text-base sm:text-xl text-text/70 leading-relaxed mb-8 md:mb-10"
                         >
                             From heavy industry to high-tech corporate environments, we deliver specialized workforce solutions that meet the unique challenges of your industry.
                         </motion.p>
